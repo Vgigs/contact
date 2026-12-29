@@ -1,40 +1,160 @@
-# Việt Gigs contact page
+# Việt Gigs 💛
 
-**Page:** https://vgigs.github.io/contact/
+**Trang của mình / Our page:** https://vgigs.github.io/contact/
 
-Change a file here and GitHub rebuilds the page by itself in about 2 minutes: names, buttons, QR codes and photos.
-
-## How to change things
-
-| To change | Do this |
-|---|---|
-| Phone, email or name | Click the person's `.vcf` file, click the pencil, edit, then **Commit changes** |
-| A photo | Open the `images` folder, then **Add file > Upload files** |
-| The order, or the small line under a name | Edit `team.txt` |
-| Add a person | Add their `.vcf` file, then add their file name to `team.txt` |
-| Remove a person | Delete their line in `team.txt`, then delete their `.vcf` file |
-
-**Photos:** name the photo like the contact file, for example `qphuong.jpg` for `qphuong.vcf`. JPG, PNG and iPhone HEIC all work, and it is cropped around the face. Delete the old photo first if the new one has a different ending.
-
-**Did it work?** Open the **Actions** tab. A green check means the page is updated. A red X means there is a mistake: the old page stays online, and clicking the red X shows what to fix.
-
-**This is all public.** Anyone can see these files, including older versions.
+[Tiếng Việt](#tiếng-việt) · [English](#english)
 
 ---
 
-# Trang liên lạc Việt Gigs
+## Tiếng Việt
 
-Chỉ cần sửa tập tin ở đây, GitHub sẽ tự cập nhật trang trong khoảng 2 phút: tên, nút bấm, mã QR và hình.
+Bạn chỉ cần sửa thông tin ở đây. Khoảng 2 phút sau, trang web tự cập nhật: tên, nút bấm, mã QR và hình. Bạn không cần biết lập trình.
 
-| Muốn đổi | Cách làm |
-|---|---|
-| Số điện thoại, email, tên | Bấm vào tập tin `.vcf` của người đó, bấm hình cây bút, sửa, rồi bấm **Commit changes** |
-| Hình | Mở thư mục `images`, chọn **Add file > Upload files** |
-| Thứ tự, hoặc dòng chữ nhỏ dưới tên | Sửa `team.txt` |
-| Thêm người | Thêm tập tin `.vcf`, rồi thêm tên tập tin vào `team.txt` |
+**Đừng lo làm hỏng.** Nếu có lỗi mà hệ thống nhận ra, trang cũ vẫn còn nguyên. Bản cũ của mọi thứ cũng được giữ lại.
 
-**Hình:** đặt tên giống tập tin liên lạc, ví dụ `qphuong.jpg` cho `qphuong.vcf`. Hình JPG, PNG hoặc HEIC của iPhone đều được.
+**Trước khi bắt đầu:** đăng nhập GitHub. Dùng máy tính sẽ dễ hơn điện thoại.
 
-**Kiểm tra:** mở mục **Actions**. Dấu xanh là xong. Dấu đỏ là có lỗi, trang cũ vẫn còn; bấm vào để xem cần sửa gì.
+### Tập tin nào của ai?
 
-**Mọi thứ ở đây đều công khai.**
+| Người | Thông tin liên lạc | Tên hình |
+|---|---|---|
+| Việt Gigs (thẻ lớn) | [vgigs.vcf](vgigs.vcf) | không có hình |
+| Chiêu Phương | [cphuong.vcf](cphuong.vcf) | `cphuong.jpg` |
+| Quế Phương | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
+| Nam Hải | [namhai.vcf](namhai.vcf) | `namhai.jpg` |
+| Phú | [phu.vcf](phu.vcf) | `phu.jpg` |
+
+### 📞 Đổi số điện thoại, email hoặc tên
+
+1. Bấm vào tập tin của người đó trong bảng trên.
+2. Bấm **hình cây bút** ở góc phải phía trên.
+3. Chỉ sửa phần **sau dấu hai chấm**. Ví dụ:
+   - Số điện thoại: `TEL;TYPE=CELL:`**`+17145551234`**
+   - Email: `EMAIL;TYPE=WORK:`**`ten@gmail.com`**
+   - Tên: sửa ở **cả hai dòng** `N:` và `FN:`. Ở dòng `N:`, giữ nguyên các dấu chấm phẩy `;`
+4. Bấm nút xanh **Commit changes**, rồi bấm **Commit changes** một lần nữa.
+
+Số điện thoại ở Mỹ bắt đầu bằng `+1`, rồi tới 10 số.
+
+### 📷 Đổi hình
+
+1. **Đổi tên hình** đúng như trong bảng trên, ví dụ `qphuong.jpg`. Hình iPhone thì giữ đuôi `.heic`, ví dụ `qphuong.heic`.
+2. Mở thư mục [images](images).
+3. Nếu người đó đã có hình với đuôi khác, xóa hình cũ trước.
+4. Bấm **Add file**, chọn **Upload files**, rồi kéo hình vào.
+5. Bấm nút xanh **Commit changes**.
+
+Hình sẽ được tự động cắt quanh khuôn mặt. Đẹp nhất là hình một người, nhìn thẳng, rõ mặt.
+
+### ✏️ Đổi dòng chữ nhỏ dưới tên, hoặc thứ tự
+
+Mở [team.txt](team.txt) và bấm hình cây bút. Mỗi người một dòng. Chữ sau dấu `|` là dòng chữ nhỏ dưới tên. Muốn đổi thứ tự thì đổi vị trí các dòng.
+
+### ✅ Xem đã xong chưa
+
+Mở [trang Actions](../../actions) và nhìn dòng trên cùng:
+
+- 🟡 **Chấm vàng:** đang làm, chờ khoảng 2 phút.
+- ✅ **Dấu xanh:** xong rồi! Mở trang web và tải lại.
+- ❌ **Dấu đỏ:** có lỗi. Trang cũ vẫn còn. Bấm vào đó để xem cần sửa gì.
+
+Hãy thử gọi và gửi email một lần. Hệ thống không biết nếu bạn gõ nhầm sang một số khác.
+
+### ↩️ Lỡ sửa sai?
+
+Mở tập tin đó, bấm **History** để xem bản cũ, rồi sửa lại cho giống. Hoặc nhắn Kỳ Anh giúp.
+
+### ⚠️ Xin nhớ
+
+- **Mọi thứ ở đây đều công khai**, kể cả bản cũ và hình gốc. Đừng để địa chỉ nhà hay thông tin riêng tư.
+- Hỏi ý người đó trước khi đăng hình hoặc số điện thoại của họ.
+- **Đừng đổi tên các tập tin `.vcf`** và đừng sửa thư mục `_build`.
+
+---
+
+## English
+
+Just change the details here. About 2 minutes later, the web page updates itself: names, buttons, QR codes and photos. No coding needed.
+
+**Don't worry about breaking it.** If the system spots a mistake, the old page stays up. Older versions of everything are kept too.
+
+**Before you start:** sign in to GitHub. A computer is easier than a phone.
+
+### Which file is whose?
+
+| Person | Contact details | Photo name |
+|---|---|---|
+| Việt Gigs (the big card) | [vgigs.vcf](vgigs.vcf) | no photo |
+| Chiêu Phương | [cphuong.vcf](cphuong.vcf) | `cphuong.jpg` |
+| Quế Phương | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
+| Nam Hải | [namhai.vcf](namhai.vcf) | `namhai.jpg` |
+| Phú | [phu.vcf](phu.vcf) | `phu.jpg` |
+
+### 📞 Change a phone number, email or name
+
+1. Click the person's file in the table above.
+2. Click the **pencil** at the top right.
+3. Change only the part **after the colon**. For example:
+   - Phone: `TEL;TYPE=CELL:`**`+17145551234`**
+   - Email: `EMAIL;TYPE=WORK:`**`name@gmail.com`**
+   - Name: change it on **both** the `N:` and `FN:` lines. On the `N:` line, keep all the semicolons `;`
+4. Click the green **Commit changes** button, then **Commit changes** once more.
+
+US phone numbers start with `+1`, followed by 10 digits.
+
+### 📷 Change a photo
+
+1. **Rename the photo** to match the table above, for example `qphuong.jpg`. For iPhone photos, keep the `.heic` ending, for example `qphuong.heic`.
+2. Open the [images](images) folder.
+3. If that person already has a photo with a different ending, delete the old one first.
+4. Click **Add file**, choose **Upload files**, and drag the photo in.
+5. Click the green **Commit changes** button.
+
+The photo is cropped around the face automatically. One person, facing the camera, works best.
+
+### ✏️ Change the small line under a name, or the order
+
+Open [team.txt](team.txt) and click the pencil. Each person has one line. The words after the `|` are the small line under their name. To change the order, move the lines.
+
+### ✅ Check that it worked
+
+Open the [Actions page](../../actions) and look at the top line:
+
+- 🟡 **Yellow dot:** still working. Wait about 2 minutes.
+- ✅ **Green check:** done! Open the web page and refresh it.
+- ❌ **Red X:** there's a mistake. The old page is still up. Click it to see what to fix.
+
+Try calling and emailing once. The system can't tell if you typed someone else's number by accident.
+
+### ↩️ Made a mistake?
+
+Open the file, click **History** to see the older version, and change it back to match. Or message Kỳ Anh for help.
+
+### ⚠️ Please remember
+
+- **Everything here is public**, including older versions and original photos. Don't add home addresses or anything private.
+- Ask people before posting their photo or phone number.
+- **Don't rename the `.vcf` files**, and leave the `_build` folder alone.
+
+---
+
+### Adding or removing someone · Thêm hoặc bớt người
+
+**Add:** click **Add file**, then **Create new file**. Name it with small letters and no accents, for example `lananh.vcf`. Paste this in, change the details and commit. Then add `lananh` on its own line in [team.txt](team.txt).
+
+**Thêm:** bấm **Add file**, chọn **Create new file**. Đặt tên bằng chữ thường, không dấu, ví dụ `lananh.vcf`. Dán đoạn dưới đây, sửa thông tin rồi commit. Sau đó thêm `lananh` thành một dòng riêng trong [team.txt](team.txt).
+
+```
+BEGIN:VCARD
+VERSION:3.0
+N:;Lan Anh;;;
+FN:Lan Anh
+ORG:Việt Gigs
+TEL;TYPE=CELL:+17145551234
+EMAIL;TYPE=WORK:name@gmail.com
+END:VCARD
+```
+
+**Remove:** delete their line in `team.txt` first, then delete their `.vcf` file and photo.
+
+**Bớt:** xóa dòng của họ trong `team.txt` trước, rồi xóa tập tin `.vcf` và hình.
