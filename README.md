@@ -46,9 +46,17 @@ Số điện thoại ở Mỹ bắt đầu bằng `+1`, rồi tới 10 số.
 
 Hình sẽ được tự động cắt quanh khuôn mặt. Đẹp nhất là hình một người, nhìn thẳng, rõ mặt.
 
-### ✏️ Đổi dòng chữ nhỏ dưới tên, hoặc thứ tự
+### ✏️ Đổi vai trò, dòng chữ nhỏ, hoặc thứ tự
 
-Mở [team.txt](team.txt) và bấm hình cây bút. Mỗi người một dòng. Chữ sau dấu `|` là dòng chữ nhỏ dưới tên. Muốn đổi thứ tự thì đổi vị trí các dòng.
+Mở [team.txt](team.txt) và bấm hình cây bút. Mỗi người một dòng, cách nhau bằng dấu `|`:
+
+```
+tên tập tin | vai trò | dòng chữ nhỏ
+```
+
+Ví dụ: `cphuong | Founder | Dự án này con tặng Mẹ`
+
+Không có vai trò hay dòng chữ nhỏ thì chỉ cần ghi tên tập tin. Muốn đổi thứ tự thì đổi vị trí các dòng.
 
 ### ✅ Xem đã xong chưa
 
@@ -112,9 +120,17 @@ US phone numbers start with `+1`, followed by 10 digits.
 
 The photo is cropped around the face automatically. One person, facing the camera, works best.
 
-### ✏️ Change the small line under a name, or the order
+### ✏️ Change a role, the small line, or the order
 
-Open [team.txt](team.txt) and click the pencil. Each person has one line. The words after the `|` are the small line under their name. To change the order, move the lines.
+Open [team.txt](team.txt) and click the pencil. Each person has one line, with `|` between the parts:
+
+```
+file name | role | small line
+```
+
+Example: `cphuong | Founder | Dự án này con tặng Mẹ`
+
+If there's no role or small line, just write the file name. To change the order, move the lines.
 
 ### ✅ Check that it worked
 
