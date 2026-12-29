@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url || steps.retry.outputs.page_url || steps.last.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +31,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub sometimes can't find the page it just saved. If so, wait and try again.
       - name: Publish
         id: publish
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before trying again
+        if: steps.publish.outcome == 'failure'
+        run: sleep 30
+      - name: Publish (second try)
+        id: retry
+        if: steps.publish.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait longer before the last try
+        if: steps.retry.outcome == 'failure'
+        run: sleep 90
+      - name: Publish (last try)
+        id: last
+        if: steps.retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
