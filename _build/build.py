@@ -46,8 +46,18 @@ def read_contact(path):
     if not re.fullmatch(r'[^@\s<>"?&]+@[^@\s<>"?&]+\.[^@\s<>"?&]+', c['EMAIL']):
         problems.append(f'{name}: the email "{c["EMAIL"]}" does not look right.')
     c['FN'] = unicodedata.normalize('NFC', c['FN'])
-    c['TEL'], c['QR'] = tel, '\r\n'.join(lines)
+    c['TEL'], c['LINES'] = tel, lines
     return c
+
+
+def set_role(c, role):
+    """Puts the role from team.txt into the contact, so the page, saved contact and QR code all agree."""
+    if role:
+        c['TITLE'] = role
+        safe = re.sub(r'([\\,;])', r'\\\1', role)
+        lines = [l for l in c['LINES'] if l.partition(':')[0].split(';')[0].upper() != 'TITLE']
+        at = next((i for i, l in enumerate(lines) if l.upper().startswith('TEL')), len(lines) - 1)
+        c['LINES'] = lines[:at] + ['TITLE:' + safe] + lines[at:]
 
 
 def make_photo(key):
@@ -94,7 +104,7 @@ def card(key, tagline, c):
         picture = drawing.read_text(encoding='utf-8').strip()
     else:
         picture = f'<span class="letter" aria-hidden="true">{e(c["FN"][:1])}</span>'
-    qr = segno.make(c['QR'], error='l', micro=False, encoding='utf-8', boost_error=False)
+    qr = segno.make('\r\n'.join(c['LINES']), error='l', micro=False, encoding='utf-8', boost_error=False)
     code = qr.svg_inline(scale=1, omitsize=True, border=1, dark='#12382C', light='#FFFFFF').replace('<svg ', f'<svg role="img" aria-label="QR code to save {n}" ', 1)
     links = {'Call': 'tel:' + c['TEL'], 'Text': 'sms:' + c['TEL'], 'Email': 'mailto:' + c['EMAIL']}
     icons = '\n'.join(f'          <a href="{e(u)}" aria-label="{k} {n}" title="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg></a>' for k, u in links.items())
@@ -120,17 +130,23 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     main_card = read_contact(ROOT / 'vgigs.vcf')
-    cards = []
+    cards, contacts = [], {}
     for line in (ROOT / 'team.txt').read_text(encoding='utf-8-sig').splitlines():
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        key, _, tagline = (part.strip() for part in line.partition('|'))
+        parts = [part.strip() for part in line.split('|')]
+        if len(parts) > 3:
+            problems.append(f'team.txt: the line "{line}" has too many | marks. Use: file name | role | small line')
+            continue
+        key, role, tagline = parts + [''] * (3 - len(parts))
         if not re.fullmatch(r'[a-z0-9-]+', key):
             problems.append(f'team.txt: "{key}" should use only small letters and numbers, with no accents or spaces.')
             continue
         contact = read_contact(ROOT / f'{key}.vcf')
         if contact and contact['FN']:
+            set_role(contact, role)
+            contacts[key] = contact['LINES']
             cards.append(card(key, tagline, contact))
     if problems:
         print('\nThe page was NOT updated. The old version is still online. Please fix:')
@@ -143,6 +159,8 @@ def main():
     (OUT / 'index.html').write_text(page.replace('{{CARDS}}', ''.join(cards)), encoding='utf-8')
     for f in ROOT.glob('*.vcf'):
         shutil.copy(f, OUT)
+    for key, lines in contacts.items():
+        (OUT / f'{key}.vcf').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'Page built with {len(cards)} people.')
 
 
