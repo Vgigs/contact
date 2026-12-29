@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vgigs contact</title>
+<title>Việt Gigs</title>
 <meta name="description" content="Save our contact details to your phone.">
 <meta name="theme-color" content="#CDEBDD">
 <style>
@@ -18,44 +18,96 @@
   .face { width:92px; height:92px; border-radius:50%; background:var(--ink); color:#fff; font-size:44px; font-weight:700;
     display:grid; place-items:center; flex:none; }
   .bubble { background:var(--bubble); font-weight:700; padding:9px 15px; border-radius:18px 18px 18px 4px; margin-top:4px; }
-  h1 { font-size:30px; line-height:1.2; margin:0; overflow-wrap:anywhere; }
-  .org { color:var(--soft); margin:4px 0 22px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 20px; overflow-wrap:anywhere; }
   a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
   .save { display:block; background:var(--main); font-weight:700; font-size:20px; padding:17px; border-radius:18px; }
   .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
   .row a { border:2px solid var(--line); border-radius:16px; padding:12px 4px; font-weight:600; }
   a:active { transform:scale(.98); }
   a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-  .share { margin-top:20px; padding-top:18px; border-top:2px solid var(--line); }
-  .share svg { display:block; width:176px; height:176px; margin:0 auto; }
-  .share p { margin:2px 0 0; color:var(--soft); font-size:15px; }
+  main { width:100%; max-width:400px; display:grid; gap:18px; justify-items:center; }
+  .team { list-style:none; margin:0; padding:0; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .person { background:var(--card); border-radius:26px; padding:16px 10px 10px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-width:0; }
+  .who { text-align:center; min-width:0; }
+  .pic { display:block; width:116px; height:116px; margin:0 auto 10px; border-radius:28px; overflow:hidden; }
+  .pic svg, .qr svg { display:block; width:100%; height:auto; }
+  .qr { max-width:164px; width:100%; margin:0 auto; }
+  h2 { font-size:19px; line-height:1.25; margin:0; }
+  .role { margin:2px 0 0; font-weight:600; }
+  .tag { margin:1px 0 0; font-size:13px; font-style:italic; color:var(--soft); }
   .note { margin:0; color:var(--ink); font-size:15px; text-align:center; max-width:340px; }
 </style>
 </head>
 <body>
 
-  <!-- PERSON: to add someone, copy from here... -->
-  <main class="card">
+  <main>
+  <section class="card">
     <div class="hello">
-      <div class="face" aria-hidden="true">P</div>
+      <div class="face" aria-hidden="true">V</div>
       <div class="bubble" lang="vi">Xin chào!</div>
     </div>
-    <h1 lang="vi">Phương Khanh</h1>
-    <p class="org">Vgigs</p>
-    <a class="save" href="phuong.vcf">Save my contact</a>
+    <h1 lang="vi">Việt Gigs</h1>
+    <a class="save" href="vgigs.vcf">Save our contact</a>
     <div class="row">
       <a href="tel:+17148087120">Call</a>
       <a href="sms:+17148087120">Text</a>
       <a href="mailto:vgigs.cp@gmail.com">Email</a>
     </div>
-    <div class="share">
-      <svg role="img" aria-label="QR code that saves Phương Khanh’s contact" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#12382c" d="M4 4.5h7m1 0h1m1 0h3m1 0h1m3 0h3m2 0h2m1 0h7m-33 1h1m5 0h1m3 0h2m2 0h3m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h3m3 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m6 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h2m2 0h2m1 0h2m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h3m1 0h1m2 0h3m1 0h1m-23 1h7m2 0h3m1 0h4m1 0h1m2 0h2m3 0h2m3 0h1m-29 1h2m3 0h1m1 0h2m4 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h3m3 0h1m2 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h2m-32 1h1m1 0h4m1 0h1m2 0h2m1 0h1m3 0h3m1 0h3m4 0h5m-31 1h2m2 0h1m2 0h1m4 0h3m7 0h1m3 0h2m-29 1h3m3 0h2m1 0h1m1 0h1m4 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m2 0h3m1 0h4m1 0h2m2 0h1m3 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m2 0h2m2 0h3m3 0h1m7 0h2m2 0h3m1 0h2m-30 1h1m3 0h2m1 0h1m4 0h2m2 0h2m3 0h1m1 0h2m1 0h2m3 0h1m-32 1h2m1 0h1m3 0h2m4 0h1m4 0h2m2 0h1m1 0h3m1 0h2m1 0h1m-33 1h1m1 0h1m2 0h3m1 0h2m5 0h1m3 0h1m1 0h1m2 0h4m1 0h2m-32 1h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h9m-33 1h2m4 0h3m4 0h1m2 0h2m4 0h2m1 0h1m1 0h3m1 0h2m-33 1h2m3 0h1m2 0h1m1 0h1m1 0h2m1 0h1m6 0h2m1 0h2m2 0h1m2 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h1m5 0h1m2 0h2m5 0h1m-32 1h1m1 0h1m2 0h1m2 0h3m1 0h1m2 0h2m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m-33 1h1m2 0h5m2 0h1m1 0h1m2 0h1m4 0h1m1 0h8m2 0h1m-25 1h5m1 0h1m1 0h7m1 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h3m1 0h2m3 0h2m3 0h3m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m1 0h1m2 0h5m1 0h2m2 0h1m-31 1h1m5 0h1m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m6 0h3m-31 1h7m2 0h2m1 0h1m2 0h4m3 0h3m2 0h1m3 0h1"/></svg>
-      <p>With a friend? They can scan this to save my contact.</p>
-    </div>
-  </main>
-  <!-- ...to here, paste it below, then change the name, letter, phone, email, .vcf file name and QR code -->
+  </section>
 
-  <p class="note">Tap “Save my contact”, then confirm on your phone. Talk soon!</p>
+  <p class="note">Tap a picture or scan its code to save that contact.</p>
+
+  <ul class="team">
+    <!-- cphuong -->
+    <li class="person">
+      <div class="who">
+        <a class="pic" href="cphuong.vcf" aria-label="Save Chiêu Phương to contacts"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#FFD9CC"/><circle cx="92" cy="26" r="13" fill="#FFD75E"/>
+<path d="M22 66C22 42 40 30 58 34C66 24 84 28 84 42L95 47L84 51C84 74 72 86 52 86C34 86 22 80 22 66Z" fill="#FF7A59"/>
+<path d="M22 66L8 54L12 72Z" fill="#E4603F"/><path d="M34 60C42 50 58 52 62 62C56 74 40 74 34 60Z" fill="#E4603F"/><circle cx="74" cy="42" r="3.4" fill="#12382C"/>
+<circle cx="84" cy="76" r="13" fill="#FFD75E"/><circle cx="88" cy="73" r="2.4" fill="#12382C"/><path d="M96 75L104 78L96 81Z" fill="#E4603F"/>
+<path d="M18 84H106C102 104 86 110 62 110C38 110 22 104 18 84Z" fill="#8A5A3C"/><path d="M28 92H96M36 101H88" stroke="#B98560" stroke-width="3.5" stroke-linecap="round"/></svg></a>
+        <h2 lang="vi">Chiêu Phương</h2>
+        <p class="role">Founder</p>
+        <p class="tag">Dedicated to Mothers</p>
+      </div>
+      <div class="qr"><svg role="img" aria-label="QR code to save Chiêu Phương" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#12382c" d="M4 4.5h7m3 0h1m1 0h2m2 0h5m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h3m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h8m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h5m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m3 0h1m3 0h2m-21 1h5m1 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-28 1h3m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m2 0h3m3 0h1m-28 1h1m4 0h2m2 0h1m2 0h3m1 0h2m2 0h1m1 0h1m-23 1h3m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m2 0h4m1 0h1m-28 1h3m3 0h1m2 0h2m1 0h2m1 0h3m3 0h1m3 0h2m-25 1h1m2 0h1m7 0h1m2 0h9m3 0h1m-27 1h1m1 0h3m3 0h8m2 0h1m1 0h5m-26 1h1m3 0h1m1 0h2m2 0h1m8 0h3m4 0h1m-28 1h1m2 0h4m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m4 0h2m-27 1h3m4 0h3m2 0h1m1 0h1m1 0h9m1 0h1m1 0h1m-29 1h1m1 0h1m3 0h1m1 0h2m3 0h5m5 0h1m2 0h1m-27 1h1m1 0h2m1 0h1m3 0h2m1 0h1m3 0h1m1 0h1m3 0h3m2 0h1m-28 1h1m1 0h2m1 0h2m1 0h2m2 0h3m2 0h1m1 0h6m1 0h3m-21 1h3m9 0h1m3 0h5m-29 1h7m1 0h6m1 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h1m2 0h3m1 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h10m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h5m1 0h2m1 0h7m-28 1h1m5 0h1m1 0h1m3 0h1m6 0h4m2 0h1m1 0h1m-28 1h7m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m3 0h4"/></svg></div>
+    </li>
+    <!-- qphuong -->
+    <li class="person">
+      <div class="who">
+        <a class="pic" href="qphuong.vcf" aria-label="Save Quế Phương to contacts"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#D9D6F5"/><path d="M0 88H120V120H0Z" fill="#7FB8C9"/><ellipse cx="60" cy="92" rx="46" ry="9" fill="#3F8F6B"/>
+<path d="M60 88C28 88 14 70 14 54C34 54 52 66 60 88Z" fill="#F49AB8"/><path d="M60 88C92 88 106 70 106 54C86 54 68 66 60 88Z" fill="#F49AB8"/>
+<path d="M60 88C38 80 30 58 34 38C52 46 62 66 60 88Z" fill="#F7B4CB"/><path d="M60 88C82 80 90 58 86 38C68 46 58 66 60 88Z" fill="#F7B4CB"/>
+<path d="M60 88C46 70 46 44 60 26C74 44 74 70 60 88Z" fill="#FFD3E0"/><path d="M20 106H48M70 110H100" stroke="#B5DCE6" stroke-width="3.5" stroke-linecap="round"/></svg></a>
+        <h2 lang="vi">Quế Phương</h2>
+      </div>
+      <div class="qr"><svg role="img" aria-label="QR code to save Quế Phương" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#12382c" d="M4 4.5h7m3 0h1m1 0h2m2 0h5m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h3m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h8m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h5m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m3 0h1m3 0h2m-21 1h5m1 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-25 1h2m3 0h1m1 0h1m1 0h1m3 0h1m1 0h2m2 0h3m3 0h1m-27 1h2m2 0h3m1 0h1m2 0h3m1 0h2m2 0h1m1 0h1m-23 1h2m4 0h1m4 0h1m1 0h2m3 0h1m2 0h4m1 0h1m-27 1h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h3m3 0h1m3 0h2m-27 1h1m1 0h1m4 0h1m5 0h1m2 0h9m3 0h1m-24 1h2m2 0h1m1 0h7m2 0h1m1 0h5m-25 1h3m2 0h2m1 0h2m3 0h1m4 0h3m4 0h1m-28 1h1m1 0h1m3 0h1m3 0h2m1 0h5m2 0h1m4 0h2m-27 1h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h9m1 0h1m1 0h1m-29 1h1m3 0h1m1 0h5m2 0h5m5 0h1m2 0h1m-27 1h1m2 0h3m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m3 0h3m2 0h1m-28 1h1m2 0h1m2 0h3m3 0h3m2 0h1m1 0h6m1 0h3m-21 1h1m11 0h1m3 0h5m-29 1h7m1 0h6m1 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h1m2 0h3m1 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h10m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h5m1 0h2m1 0h7m-28 1h1m5 0h1m1 0h2m2 0h1m6 0h4m2 0h1m1 0h1m-28 1h7m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h4"/></svg></div>
+    </li>
+    <!-- namhai -->
+    <li class="person">
+      <div class="who">
+        <a class="pic" href="namhai.vcf" aria-label="Save Nam Hải to contacts"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#C9E8F7"/><circle cx="26" cy="26" r="11" fill="#FFD75E"/>
+<path d="M50 40C50 28 42 24 36 28M50 40C50 28 58 24 64 28" fill="none" stroke="#4C9CC4" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M14 76C14 56 32 46 52 46C74 46 82 60 94 60C99 60 101 54 100 48C94 46 88 40 88 34C96 33 102 37 105 42C108 37 113 34 118 35C118 42 113 47 107 49C110 78 88 94 56 94C30 94 14 90 14 76Z" fill="#2F6F9F"/>
+<path d="M16 80C30 84 50 84 62 78C60 90 52 94 46 94C28 94 18 90 16 80Z" fill="#EAF6FC"/><circle cx="32" cy="67" r="3.6" fill="#fff"/><circle cx="32" cy="67" r="1.8" fill="#12382C"/>
+<path d="M0 96Q15 86 30 96T60 96T90 96T120 96V120H0Z" fill="#4C9CC4"/></svg></a>
+        <h2 lang="vi">Nam Hải</h2>
+      </div>
+      <div class="qr"><svg role="img" aria-label="QR code to save Nam Hải" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#12382c" d="M4 4.5h7m2 0h3m1 0h2m3 0h1m3 0h7m-29 1h1m5 0h1m4 0h2m4 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m6 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m5 0h2m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m2 0h1m1 0h1m1 0h1m2 0h2m-21 1h2m3 0h3m1 0h2m1 0h2m3 0h1m1 0h1m4 0h2m-24 1h2m3 0h2m1 0h1m2 0h3m2 0h4m1 0h2m1 0h2m-27 1h1m1 0h1m1 0h5m1 0h8m2 0h1m1 0h1m-20 1h2m1 0h2m1 0h2m7 0h1m1 0h5m-25 1h2m1 0h1m1 0h2m1 0h2m4 0h2m2 0h5m4 0h1m-29 1h3m4 0h1m2 0h1m1 0h1m1 0h7m1 0h3m2 0h2m-27 1h2m2 0h1m1 0h1m4 0h3m1 0h1m2 0h1m1 0h5m-24 1h1m1 0h1m1 0h1m4 0h1m1 0h2m10 0h1m1 0h1m-24 1h2m3 0h1m1 0h3m2 0h1m2 0h1m4 0h2m-27 1h2m5 0h2m1 0h1m4 0h6m1 0h3m1 0h3m-29 1h2m3 0h5m2 0h1m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h3m2 0h2m2 0h1m2 0h3m1 0h1m2 0h4m-25 1h1m1 0h2m2 0h1m2 0h3m1 0h2m2 0h1m1 0h6m1 0h3m-21 1h3m1 0h1m1 0h3m3 0h1m3 0h2m-26 1h7m1 0h1m1 0h1m2 0h3m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h5m3 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m4 0h2m1 0h1m2 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h2m1 0h2m1 0h7m-28 1h1m5 0h1m1 0h2m1 0h1m2 0h3m2 0h1m5 0h2m1 0h1m-29 1h7m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h4"/></svg></div>
+    </li>
+    <!-- phu -->
+    <li class="person">
+      <div class="who">
+        <a class="pic" href="phu.vcf" aria-label="Save Phú to contacts"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#FFE9B0"/><circle cx="60" cy="54" r="22" fill="#FF9B54"/>
+<path d="M0 84L34 46L62 84Z" fill="#6FAE8C"/><path d="M48 88L86 40L120 82V92H48Z" fill="#3F8F6B"/><path d="M76 53L86 40L96 52L90 57L85 52L80 58Z" fill="#fff"/>
+<path d="M0 82Q30 70 60 84T120 80V120H0Z" fill="#A9D67F"/><path d="M0 98Q34 86 64 100T120 96V120H0Z" fill="#7DBB57"/>
+<path d="M22 100V84M22 92L15 87M22 90L29 84" stroke="#12382C" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="79" r="9" fill="#2E7A55"/></svg></a>
+        <h2 lang="vi">Phú</h2>
+      </div>
+      <div class="qr"><svg role="img" aria-label="QR code to save Phú" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#12382c" d="M4 4.5h7m4 0h3m4 0h1m3 0h7m-29 1h1m5 0h1m2 0h2m2 0h2m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m7 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h3m2 0h2m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m2 0h1m1 0h1m2 0h2m-21 1h2m3 0h3m1 0h1m1 0h1m1 0h5m1 0h1m4 0h2m-26 1h5m4 0h1m2 0h1m1 0h2m2 0h4m1 0h2m1 0h2m-28 1h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m1 0h1m-21 1h3m1 0h1m1 0h1m2 0h1m6 0h1m1 0h5m-26 1h1m2 0h2m1 0h2m1 0h1m1 0h4m1 0h1m2 0h5m4 0h1m-28 1h1m1 0h1m4 0h2m5 0h6m1 0h3m2 0h2m-29 1h1m1 0h1m1 0h3m1 0h5m2 0h1m1 0h1m2 0h1m1 0h5m-26 1h2m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m9 0h1m1 0h1m-26 1h4m1 0h4m3 0h3m2 0h1m4 0h2m-27 1h2m1 0h3m1 0h1m2 0h1m1 0h2m1 0h6m1 0h3m1 0h3m-29 1h12m3 0h1m3 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m3 0h2m1 0h2m3 0h2m1 0h2m1 0h1m2 0h4m-25 1h1m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h6m1 0h3m-21 1h2m4 0h3m3 0h1m3 0h2m-26 1h7m1 0h5m2 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h3m3 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m5 0h5m1 0h1m2 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m1 0h2m1 0h7m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h5m2 0h1m5 0h2m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h4"/></svg></div>
+    </li>
+  </ul>
+  </main>
 
 </body>
 </html>
