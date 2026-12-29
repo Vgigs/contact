@@ -20,7 +20,7 @@ Bạn chỉ cần sửa thông tin ở đây. Khoảng 2 phút sau, trang web t�
 |---|---|---|
 | Việt Gigs (thẻ lớn) | [vgigs.vcf](vgigs.vcf) | không có hình |
 | Chiêu Phương | [cphuong.vcf](cphuong.vcf) | `cphuong.jpg` |
-| Quế Phương | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
+| Quế Phượng | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
 | Nam Hải | [namhai.vcf](namhai.vcf) | `namhai.jpg` |
 | Phú | [phu.vcf](phu.vcf) | `phu.jpg` |
 
@@ -56,7 +56,7 @@ Mở [trang Actions](../../actions) và nhìn dòng trên cùng:
 
 - 🟡 **Chấm vàng:** đang làm, chờ khoảng 2 phút.
 - ✅ **Dấu xanh:** xong rồi! Mở trang web và tải lại.
-- ❌ **Dấu đỏ:** có lỗi. Trang cũ vẫn còn. Bấm vào đó để xem cần sửa gì.
+- ❌ **Dấu đỏ:** có lỗi. Trang cũ vẫn còn. Bấm vào đó để xem cần sửa gì. Nếu lỗi không nhắc tới tập tin nào của bạn, đó là trục trặc của GitHub: bấm **Re-run jobs** để chạy lại.
 
 Hãy thử gọi và gửi email một lần. Hệ thống không biết nếu bạn gõ nhầm sang một số khác.
 
@@ -86,7 +86,7 @@ Just change the details here. About 2 minutes later, the web page updates itself
 |---|---|---|
 | Việt Gigs (the big card) | [vgigs.vcf](vgigs.vcf) | no photo |
 | Chiêu Phương | [cphuong.vcf](cphuong.vcf) | `cphuong.jpg` |
-| Quế Phương | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
+| Quế Phượng | [qphuong.vcf](qphuong.vcf) | `qphuong.jpg` |
 | Nam Hải | [namhai.vcf](namhai.vcf) | `namhai.jpg` |
 | Phú | [phu.vcf](phu.vcf) | `phu.jpg` |
 
@@ -122,7 +122,7 @@ Open the [Actions page](../../actions) and look at the top line:
 
 - 🟡 **Yellow dot:** still working. Wait about 2 minutes.
 - ✅ **Green check:** done! Open the web page and refresh it.
-- ❌ **Red X:** there's a mistake. The old page is still up. Click it to see what to fix.
+- ❌ **Red X:** there's a mistake. The old page is still up. Click it to see what to fix. If the message doesn't mention one of your files, it's a GitHub hiccup: click **Re-run jobs** to try again.
 
 Try calling and emailing once. The system can't tell if you typed someone else's number by accident.
 
