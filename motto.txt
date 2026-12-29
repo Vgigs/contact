@@ -1,0 +1,6 @@
+# The motto under "Việt Gigs" on the big card.
+# First line: Vietnamese, in bold.   Second line: English, in lighter text.
+# Lines starting with # are notes and don't show on the page.
+
+Góp vui, gắn kết người người.
+Celebrating life and community

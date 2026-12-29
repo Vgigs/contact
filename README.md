@@ -58,6 +58,10 @@ Ví dụ: `cphuong | Founder | Dự án này con tặng Mẹ`
 
 Không có vai trò hay dòng chữ nhỏ thì chỉ cần ghi tên tập tin. Muốn đổi thứ tự thì đổi vị trí các dòng.
 
+### 💬 Đổi câu khẩu hiệu
+
+Mở [motto.txt](motto.txt) và bấm hình cây bút. Dòng đầu là tiếng Việt (chữ đậm), dòng thứ hai là tiếng Anh. Chỉ hai dòng thôi nhé.
+
 ### ✅ Xem đã xong chưa
 
 Mở [trang Actions](../../actions) và nhìn dòng trên cùng:
@@ -131,6 +135,10 @@ file name | role | small line
 Example: `cphuong | Founder | Dự án này con tặng Mẹ`
 
 If there's no role or small line, just write the file name. To change the order, move the lines.
+
+### 💬 Change the motto
+
+Open [motto.txt](motto.txt) and click the pencil. The first line is Vietnamese (in bold), the second is English. Two lines only.
 
 ### ✅ Check that it worked
 
