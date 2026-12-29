@@ -126,10 +126,28 @@ def card(key, tagline, c):
     </li>'''
 
 
+def read_motto():
+    """First line is Vietnamese, second is English; either can be left out by deleting it."""
+    path = ROOT / 'motto.txt'
+    if not path.exists():
+        return ''
+    try:
+        lines = [l.strip() for l in path.read_text(encoding='utf-8-sig').splitlines()]
+    except UnicodeDecodeError:
+        problems.append('motto.txt: save this file as UTF-8 so Vietnamese letters work.')
+        return ''
+    lines = [l for l in lines if l and not l.startswith('#')]
+    if len(lines) > 2:
+        problems.append(f'motto.txt: it has {len(lines)} lines, but there is only room for 2 (Vietnamese, then English).')
+    styles = ['<p class="motto" lang="vi">', '<p class="motto en">']
+    return ''.join(s + html.escape(l) + '</p>' for s, l in zip(styles, lines))
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     main_card = read_contact(ROOT / 'vgigs.vcf')
+    motto = read_motto()
     cards, contacts = [], {}
     for line in (ROOT / 'team.txt').read_text(encoding='utf-8-sig').splitlines():
         line = line.strip()
@@ -156,7 +174,7 @@ def main():
     page = (HERE / 'template.html').read_text(encoding='utf-8')
     for k, v in {'NAME': main_card['FN'], 'INITIAL': main_card['FN'][:1], 'TEL': main_card['TEL'], 'EMAIL': main_card['EMAIL']}.items():
         page = page.replace('{{' + k + '}}', html.escape(v, quote=True))
-    (OUT / 'index.html').write_text(page.replace('{{CARDS}}', ''.join(cards)), encoding='utf-8')
+    (OUT / 'index.html').write_text(page.replace('{{MOTTO}}', motto).replace('{{CARDS}}', ''.join(cards)), encoding='utf-8')
     for f in ROOT.glob('*.vcf'):
         shutil.copy(f, OUT)
     for key, lines in contacts.items():
