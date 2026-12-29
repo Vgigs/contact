@@ -1,0 +1,2 @@
+Put photos here, named like the contact file: cphuong.jpg, qphuong.jpg, namhai.jpg, phu.jpg
+JPG, PNG and iPhone HEIC all work.
