@@ -1,0 +1,8 @@
+# Who appears on the page, in this order.
+# One person per line:   file name | small line under their name (optional)
+# "cphuong" means the contact file cphuong.vcf and the photo images/cphuong.jpg
+
+cphuong | Dự án này con tặng Mẹ
+qphuong
+namhai
+phu
