@@ -1,9 +1,11 @@
 """Builds the public page from the .vcf files, team.txt and images/. Run by GitHub on every change."""
 import html, re, shutil, sys, unicodedata
 from pathlib import Path
+from urllib.parse import quote
 import cv2, numpy as np, segno
 from PIL import Image, ImageOps
 import pillow_heif
+from from_csv import MAIN
 
 pillow_heif.register_heif_opener()
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +65,7 @@ def set_role(c, role):
 def make_photo(key):
     """Converts, crops around the face and shrinks images/<key>.*; returns True if there is a photo."""
     folder = ROOT / 'images'
-    found = sorted(p for p in folder.glob('*') if p.stem.lower() == key and p.suffix.lower() in PHOTO_TYPES) if folder.exists() else []
+    found = sorted(p for p in folder.glob('*') if unicodedata.normalize('NFC', p.stem).casefold() == key.casefold() and p.suffix.lower() in PHOTO_TYPES) if folder.exists() else []
     if not found:
         return False
     if len(found) > 1:
@@ -98,8 +100,9 @@ def card(key, tagline, c):
     e = lambda s: html.escape(s, quote=True)
     n = e(c['FN'])
     drawing = HERE / f'drawing-{key}.svg'
+    url = quote(key)
     if make_photo(key):
-        picture = f'<img src="images/{key}.jpg" alt="">'
+        picture = f'<img src="images/{url}.jpg" alt="">'
     elif drawing.exists():
         picture = drawing.read_text(encoding='utf-8').strip()
     else:
@@ -113,11 +116,11 @@ def card(key, tagline, c):
     return f'''
     <li class="person">
       <div class="who">
-        <a class="pic" href="{key}.vcf" aria-label="Save {n} to contacts">{picture}</a>
+        <a class="pic" href="{url}.vcf" aria-label="Save {n} to contacts">{picture}</a>
         <h2 lang="vi">{n}</h2>{role}{tag}
       </div>
       <div class="acts">
-        <a class="save" href="{key}.vcf">Save Contact</a>
+        <a class="save" href="{url}.vcf">Save Contact</a>
         <div class="row">
 {icons}
         </div>
@@ -146,7 +149,7 @@ def read_motto():
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    main_card = read_contact(ROOT / 'vgigs.vcf')
+    main_card = read_contact(ROOT / f'{MAIN}.vcf')
     motto = read_motto()
     cards, contacts = [], {}
     for line in (ROOT / 'team.txt').read_text(encoding='utf-8-sig').splitlines():
@@ -158,9 +161,6 @@ def main():
             problems.append(f'team.txt: the line "{line}" has too many | marks. Use: file name | role | small line')
             continue
         key, role, tagline = parts + [''] * (3 - len(parts))
-        if not re.fullmatch(r'[a-z0-9-]+', key):
-            problems.append(f'team.txt: "{key}" should use only small letters and numbers, with no accents or spaces.')
-            continue
         contact = read_contact(ROOT / f'{key}.vcf')
         if contact and contact['FN']:
             set_role(contact, role)
@@ -172,7 +172,7 @@ def main():
             print(f'::error::{p}')
         sys.exit(1)
     page = (HERE / 'template.html').read_text(encoding='utf-8')
-    for k, v in {'NAME': main_card['FN'], 'INITIAL': main_card['FN'][:1], 'TEL': main_card['TEL'], 'EMAIL': main_card['EMAIL']}.items():
+    for k, v in {'FILE': quote(MAIN) + '.vcf', 'NAME': main_card['FN'], 'INITIAL': main_card['FN'][:1], 'TEL': main_card['TEL'], 'EMAIL': main_card['EMAIL']}.items():
         page = page.replace('{{' + k + '}}', html.escape(v, quote=True))
     (OUT / 'index.html').write_text(page.replace('{{MOTTO}}', motto).replace('{{CARDS}}', ''.join(cards)), encoding='utf-8')
     for f in ROOT.glob('*.vcf'):

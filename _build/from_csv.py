@@ -1,8 +1,7 @@
 """Makes the .vcf files and team.txt from contacts.csv. Run by GitHub before build.py.
 
-One row per card, in the order shown on the page. "alias" is the short file name
-(cphuong -> cphuong.vcf, images/cphuong.jpg). A second copy is named after "fn".
-"active" false hides the card. The "vgigs" row is the big card.
+One row per card, in the order shown on the page. Card file and photo are named
+after "fn". "active" false hides the card. The "Việt Gigs" row is the big card.
 """
 import csv
 import re
@@ -11,10 +10,10 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAIN = "vgigs"
-ALWAYS_ACTIVE = {"vgigs", "cphuong"}
+MAIN = "Việt Gigs"
+ALWAYS_ACTIVE = {MAIN, "Chiêu Phương"}
 FIELDS = [("phone", "TEL", "CELL"), ("email", "EMAIL", "INTERNET")]
-COLUMNS = ({"fn", "active", "last", "first", "org", "title", "tagline", "alias"}
+COLUMNS = ({"fn", "active", "last", "first", "org", "title", "tagline"}
            | {f"{f[0]}{n}" for f in FIELDS for n in (1, 2, 3)})
 PHONE = re.compile(r"\+?\d{10,15}")
 EMAIL = re.compile(r'[^@\s<>"?&;,]+@[^@\s<>"?&;,]+\.[^@\s<>"?&;,]+')
@@ -65,14 +64,9 @@ def vcard(row):
     return "\r\n".join(lines) + "\r\n"
 
 
-def long_name(fn):
-    stem = re.sub(r'[<>:"/|?*#%\x00-\x1f]', "", fn).strip(" .")
-    return stem + ".vcf"
-
-
 def read_cards(csv_path):
     """Returns ({file name: vCard text}, team.txt text). Raises Mistake, writing nothing."""
-    cards, team, seen, aliases = {}, [], set(), set()
+    cards, team, seen, listed = {}, [], set(), set()
     try:
         text = Path(csv_path).read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
@@ -87,38 +81,30 @@ def read_cards(csv_path):
         row = {k: clean(v) for k, v in raw.items()}
         if not any(row.values()):
             continue
-        alias, active = row["alias"], row["active"].lower()
-        if not re.fullmatch(r"[a-z0-9-]+", alias):
-            raise Mistake(f"{where}: alias needs small letters and numbers only, no accents or spaces")
-        if alias in aliases:
-            raise Mistake(f"{where}: the alias {alias} is used twice")
-        aliases.add(alias)
+        fn, active = row["fn"], row["active"].lower()
+        listed.add(fn)
         if active not in ("true", "false"):
             raise Mistake(f"{where}: active must be true or false")
         if active == "false":
-            if alias in ALWAYS_ACTIVE:
-                raise Mistake(f"{where}: {alias} must stay true")
+            if fn in ALWAYS_ACTIVE:
+                raise Mistake(f"{where}: {fn} must stay true")
             continue
-        if not row["fn"] or any(c in row["fn"] for c in ",;\\"):
-            raise Mistake(f"{where}: fn (the name) is empty or has a comma or semicolon")
+        if not fn or any(c in fn for c in ',;\\<>:"/|?*#%') or fn != fn.strip(" ."):
+            raise Mistake(f"{where}: fn (the name) is empty or has a symbol that a file name cannot hold")
         if "|" in row["title"] + row["tagline"]:
             raise Mistake(f"{where}: title and tagline cannot contain |")
         try:
             card = vcard(row)
         except Mistake as mistake:
             raise Mistake(f"{where}: {mistake}")
-        names = [alias + ".vcf"]
-        if long_name(row["fn"]).casefold() != names[0]:
-            names.append(long_name(row["fn"]))
-        for name in names:
-            if name.casefold() in seen:
-                raise Mistake(f"{where}: the name {row['fn']} is used twice")
-            seen.add(name.casefold())
-            cards[name] = card
-        if alias != MAIN:
-            team.append(f"{alias} | {row['title']} | {row['tagline']}")
-    for alias in sorted(ALWAYS_ACTIVE - aliases):
-        raise Mistake(f"contacts.csv: the {alias} line is missing")
+        if fn.casefold() in seen:
+            raise Mistake(f"{where}: the name {fn} is used twice")
+        seen.add(fn.casefold())
+        cards[fn + ".vcf"] = card
+        if fn != MAIN:
+            team.append(f"{fn} | {row['title']} | {row['tagline']}")
+    for fn in sorted(ALWAYS_ACTIVE - listed):
+        raise Mistake(f"contacts.csv: the {fn} line is missing")
     return cards, "\n".join(team) + "\n"
 
 

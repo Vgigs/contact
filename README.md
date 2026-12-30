@@ -21,7 +21,7 @@ Thông tin của mọi người nằm trong **một tập tin**: [contacts.csv](
 3. Sửa. Mỗi người **một dòng**. **Đừng sửa dòng đầu tiên** (tên các cột).
 4. Bấm nút xanh **Commit changes**, rồi bấm **Commit changes** một lần nữa.
 
-Thứ tự các dòng là thứ tự trên trang. Dòng `vgigs` là thẻ lớn.
+Thứ tự các dòng là thứ tự trên trang. Dòng `Việt Gigs` là thẻ lớn. Tên trong `fn` cũng là tên tập tin thẻ và tên hình.
 
 | Cột | Ghi gì |
 |---|---|
@@ -32,26 +32,25 @@ Thứ tự các dòng là thứ tự trên trang. Dòng `vgigs` là thẻ lớn.
 | `phone1`, `phone2`, `phone3` | Số điện thoại, ví dụ `+17145551234` |
 | `email1`, `email2`, `email3` | Email, mỗi ô một địa chỉ |
 | `tagline` | Dòng chữ nhỏ dưới vai trò |
-| `alias` | Tên ngắn, không dấu. Dùng cho hình và địa chỉ thẻ. **Đừng đổi.** |
 
 - Trước số hoặc email có thể ghi loại: `cell:` (di động), `home:` (nhà), `work:` (cơ quan).
 - Nút Gọi và Email trên trang dùng `phone1` và `email1`. Thẻ lưu vào điện thoại có đủ tất cả.
 - Nếu trong ô có dấu phẩy, đặt cả ô trong ngoặc kép: `"Vui, khỏe"`.
-- `vgigs` và `cphuong` luôn hiện.
+- `Việt Gigs` và `Chiêu Phương` luôn hiện. Đừng đổi tên hai dòng này.
 
 ### ➕ Thêm hoặc bớt người
 
 **Thêm:** thêm một dòng ở cuối, ví dụ:
 
 ```
-Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,,lananh
+Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,
 ```
 
 **Tạm ẩn:** đổi `true` thành `false`. **Bớt hẳn:** xóa dòng đó và hình của họ.
 
 ### 📷 Đổi hình
 
-1. **Đổi tên hình** theo cột `alias`, ví dụ `qphuong.jpg`. Hình iPhone thì giữ đuôi `.heic`.
+1. **Đổi tên hình** đúng như cột `fn`, ví dụ `Quế Phượng.jpg`. Hình iPhone thì giữ đuôi `.heic`.
 2. Mở thư mục [images](images).
 3. Nếu người đó đã có hình với đuôi khác, xóa hình cũ trước.
 4. Bấm **Add file**, chọn **Upload files**, kéo hình vào.
@@ -98,7 +97,7 @@ Everyone's details are in **one file**: [contacts.csv](contacts.csv). Edit it, a
 3. Make your change. Each person is **one line**. **Do not change the first line** (the column names).
 4. Click the green **Commit changes** button, then **Commit changes** once more.
 
-The order of the lines is the order on the page. The `vgigs` line is the big card.
+The order of the lines is the order on the page. The `Việt Gigs` line is the big card. The `fn` name is also the name of the card file and the photo.
 
 | Column | What to write |
 |---|---|
@@ -109,26 +108,25 @@ The order of the lines is the order on the page. The `vgigs` line is the big car
 | `phone1`, `phone2`, `phone3` | Phone numbers, like `+17145551234` |
 | `email1`, `email2`, `email3` | Emails, one per box |
 | `tagline` | The small line under the role |
-| `alias` | Short name without accents, used for the photo and card address. **Don't change it.** |
 
 - You may put a type before a phone or email: `cell:`, `home:`, `work:`.
 - The Call and Email buttons on the page use `phone1` and `email1`. The saved contact gets all of them.
 - If a box contains a comma, put the whole box in double quotes: `"Fun, healthy"`.
-- `vgigs` and `cphuong` are always shown.
+- `Việt Gigs` and `Chiêu Phương` are always shown. Don't rename those two.
 
 ### ➕ Add or remove someone
 
 **Add:** add a line at the bottom, for example:
 
 ```
-Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,,lananh
+Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,
 ```
 
 **Hide for now:** change `true` to `false`. **Remove:** delete the line and their photo.
 
 ### 📷 Change a photo
 
-1. **Rename the photo** after the `alias` column, for example `qphuong.jpg`. For iPhone photos, keep the `.heic` ending.
+1. **Rename the photo** exactly like the `fn` column, for example `Quế Phượng.jpg`. For iPhone photos, keep the `.heic` ending.
 2. Open the [images](images) folder.
 3. If that person already has a photo with a different ending, delete the old one first.
 4. Click **Add file**, choose **Upload files**, and drag the photo in.
