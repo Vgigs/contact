@@ -26,6 +26,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r _build/requirements.txt
+      - name: Test
+        run: python -m unittest discover -s _build
+      - name: Make the cards from contacts.csv
+        run: python _build/from_csv.py
       - name: Build the page
         run: python _build/build.py
       - uses: actions/upload-pages-artifact@v3
