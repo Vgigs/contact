@@ -14,6 +14,7 @@ PHOTO_TYPES = {'.jpg', '.jpeg', '.png', '.heic', '.heif', '.webp'}
 ICONS = {
     'Call': '<path d="M6.6 3.5h2.6l1.5 4.2-2 1.5a12 12 0 0 0 6.1 6.1l1.5-2 4.2 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/>',
     'Text': '<path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.7v-3.7h-1a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>',
+    'Website': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>',
     'Email': '<rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.8 7l8.2 6 8.2-6"/>',
 }
 problems = []
@@ -34,7 +35,7 @@ def read_contact(path):
     if not lines or lines[0].upper() != 'BEGIN:VCARD' or lines[-1].upper() != 'END:VCARD':
         problems.append(f'{name}: it must start with BEGIN:VCARD and end with END:VCARD.')
         return None
-    c = {'TEL': '', 'EMAIL': '', 'TITLE': '', 'FN': ''}
+    c = {'TEL': '', 'EMAIL': '', 'TITLE': '', 'FN': '', 'URL': ''}
     for l in lines:
         key, _, value = l.partition(':')
         key = key.split(';')[0].upper()
@@ -110,6 +111,8 @@ def card(key, tagline, c):
     qr = segno.make('\r\n'.join(c['LINES']), error='l', micro=False, encoding='utf-8', boost_error=False)
     code = qr.svg_inline(scale=1, omitsize=True, border=1, dark='#12382C', light='#FFFFFF').replace('<svg ', f'<svg role="img" aria-label="QR code to save {n}" ', 1)
     links = {'Call': 'tel:' + c['TEL'], 'Text': 'sms:' + c['TEL'], 'Email': 'mailto:' + c['EMAIL']}
+    if c['URL']:
+        links['Website'] = c['URL']
     icons = '\n'.join(f'          <a href="{e(u)}" aria-label="{k} {n}" title="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg></a>' for k, u in links.items())
     role = f'\n        <p class="role">{e(c["TITLE"])}</p>' if c['TITLE'] else ''
     tag = f'\n        <p class="tag" lang="vi">{e(tagline)}</p>' if tagline else ''
@@ -172,6 +175,8 @@ def main():
             print(f'::error::{p}')
         sys.exit(1)
     page = (HERE / 'template.html').read_text(encoding='utf-8')
+    site = main_card['URL']
+    page = page.replace('{{WEBSITE}}', f'\n      <a href="{html.escape(site, quote=True)}">Website</a>' if site else '')
     for k, v in {'FILE': quote(MAIN) + '.vcf', 'NAME': main_card['FN'], 'INITIAL': main_card['FN'][:1], 'TEL': main_card['TEL'], 'EMAIL': main_card['EMAIL']}.items():
         page = page.replace('{{' + k + '}}', html.escape(v, quote=True))
     (OUT / 'index.html').write_text(page.replace('{{MOTTO}}', motto).replace('{{CARDS}}', ''.join(cards)), encoding='utf-8')

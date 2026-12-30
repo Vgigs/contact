@@ -4,7 +4,7 @@ from pathlib import Path
 
 from from_csv import Mistake, write
 
-COLUMNS = "fn,active,last,first,org,title,phone1,phone2,phone3,email1,email2,email3,tagline".split(",")
+COLUMNS = "fn,active,last,first,org,title,phone1,email1,tagline,website,phone2,phone3,email2,email3".split(",")
 MAIN, FOUNDER = "Việt Gigs", "Chiêu Phương"
 
 
@@ -55,6 +55,29 @@ class FromCsvTest(unittest.TestCase):
             self.build(row(MAIN, active="false"), row(FOUNDER), base=False)
         with self.assertRaises(Mistake):
             self.build(row(MAIN), base=False)
+
+    def test_website_is_saved_in_the_card(self):
+        self.build(row("Phú", website="vgigs.example/me"), row("Nam", website="http://a.example"))
+        self.assertIn("URL:https://vgigs.example/me", self.text("Phú.vcf"))
+        self.assertIn("URL:http://a.example", self.text("Nam.vcf"))
+
+    def test_bad_website_is_a_mistake(self):
+        for bad in ("javascript:alert(1)", "not a site", "nodot"):
+            with self.assertRaises(Mistake, msg=bad):
+                self.build(row("Phú", website=bad))
+
+    def test_page_asks_search_engines_to_stay_away(self):
+        page = (Path(__file__).resolve().parent / "template.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, nofollow, noarchive">', page)
+
+    def test_readme_examples_are_valid(self):
+        readme = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+        examples = [line for line in readme.splitlines() if line.startswith("Lan Anh,")]
+        self.assertEqual(len(examples), 2)
+        for example in examples:
+            self.assertEqual(example.count(",") + 1, len(COLUMNS))
+            self.assertIn("Lan Anh.vcf", self.build(example))
+            self.assertIn("EMAIL;TYPE=WORK:lananh@example.com", self.text("Lan Anh.vcf"))
 
     def test_real_contacts_file_is_valid(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -13,10 +13,13 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN = "Việt Gigs"
 ALWAYS_ACTIVE = {MAIN, "Chiêu Phương"}
 FIELDS = [("phone", "TEL", "CELL"), ("email", "EMAIL", "INTERNET")]
-COLUMNS = ({"fn", "active", "last", "first", "org", "title", "tagline"}
+COLUMNS = ({"fn", "active", "last", "first", "org", "title", "tagline", "website"}
            | {f"{f[0]}{n}" for f in FIELDS for n in (1, 2, 3)})
 PHONE = re.compile(r"\+?\d{10,15}")
 EMAIL = re.compile(r'[^@\s<>"?&;,]+@[^@\s<>"?&;,]+\.[^@\s<>"?&;,]+')
+
+
+WEBSITE = re.compile(r"""https?://[^\s<>"'|/]+\.[^\s<>"'|]+""", re.IGNORECASE)
 
 
 class Mistake(ValueError):
@@ -60,6 +63,11 @@ def vcard(row):
             found_one = True
         if not found_one:
             raise Mistake(f"a shown card needs at least one {column}")
+    if row["website"]:
+        site = row["website"] if "://" in row["website"] else "https://" + row["website"]
+        if not WEBSITE.fullmatch(site):
+            raise Mistake("website: this does not look right. Example: https://example.com")
+        lines.append(f"URL:{site}")
     lines.append("END:VCARD")
     return "\r\n".join(lines) + "\r\n"
 

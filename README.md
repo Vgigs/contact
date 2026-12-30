@@ -32,8 +32,10 @@ Thứ tự các dòng là thứ tự trên trang. Dòng `Việt Gigs` là thẻ 
 | `phone1`, `phone2`, `phone3` | Số điện thoại, ví dụ `+17145551234` |
 | `email1`, `email2`, `email3` | Email, mỗi ô một địa chỉ |
 | `tagline` | Dòng chữ nhỏ dưới vai trò |
+| `website` | Trang web, ví dụ `https://example.com` |
 
 - Trước số hoặc email có thể ghi loại: `cell:` (di động), `home:` (nhà), `work:` (cơ quan).
+- `phone2`, `phone3`, `email2`, `email3` nằm ở **cuối dòng**. Không có thì để trống, giữ các dấu phẩy.
 - Nút Gọi và Email trên trang dùng `phone1` và `email1`. Thẻ lưu vào điện thoại có đủ tất cả.
 - Nếu trong ô có dấu phẩy, đặt cả ô trong ngoặc kép: `"Vui, khỏe"`.
 - `Việt Gigs` và `Chiêu Phương` luôn hiện. Đừng đổi tên hai dòng này.
@@ -43,7 +45,7 @@ Thứ tự các dòng là thứ tự trên trang. Dòng `Việt Gigs` là thẻ 
 **Thêm:** thêm một dòng ở cuối, ví dụ:
 
 ```
-Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,
+Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,work:lananh@example.com,,,,,,
 ```
 
 **Tạm ẩn:** đổi `true` thành `false`. **Bớt hẳn:** xóa dòng đó và hình của họ.
@@ -76,6 +78,7 @@ Mở tập tin đó, bấm **History** để xem bản cũ, rồi sửa lại ch
 
 ### ⚠️ Xin nhớ
 
+- Trang web đã yêu cầu các công cụ tìm kiếm (như Google) không liệt kê. Nhưng **kho GitHub này vẫn công khai**, nên đừng coi là bí mật.
 - **Mọi thứ ở đây đều công khai**, kể cả dòng `false`, bản cũ và hình gốc. Đừng để địa chỉ nhà hay thông tin riêng tư.
 - Hỏi ý người đó trước khi đăng hình hoặc số điện thoại của họ.
 - Đừng sửa thư mục `_build`.
@@ -108,8 +111,10 @@ The order of the lines is the order on the page. The `Việt Gigs` line is the b
 | `phone1`, `phone2`, `phone3` | Phone numbers, like `+17145551234` |
 | `email1`, `email2`, `email3` | Emails, one per box |
 | `tagline` | The small line under the role |
+| `website` | Web address, like `https://example.com` |
 
 - You may put a type before a phone or email: `cell:`, `home:`, `work:`.
+- `phone2`, `phone3`, `email2`, `email3` are at the **end of the line**. Leave them empty if unused, but keep the commas.
 - The Call and Email buttons on the page use `phone1` and `email1`. The saved contact gets all of them.
 - If a box contains a comma, put the whole box in double quotes: `"Fun, healthy"`.
 - `Việt Gigs` and `Chiêu Phương` are always shown. Don't rename those two.
@@ -119,7 +124,7 @@ The order of the lines is the order on the page. The `Việt Gigs` line is the b
 **Add:** add a line at the bottom, for example:
 
 ```
-Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,,,work:lananh@example.com,,,
+Lan Anh,true,,Lan Anh,Việt Gigs,,+17145551234,work:lananh@example.com,,,,,,
 ```
 
 **Hide for now:** change `true` to `false`. **Remove:** delete the line and their photo.
@@ -152,6 +157,7 @@ Open the file, click **History** to see the older version, and change it back to
 
 ### ⚠️ Please remember
 
+- The web page asks search engines (like Google) not to list it. But **this GitHub project is still public**, so do not treat it as secret.
 - **Everything here is public**, including `false` lines, older versions and original photos. Don't add home addresses or anything private.
 - Ask people before posting their photo or phone number.
 - Leave the `_build` folder alone.
